@@ -2,11 +2,9 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    // Debug helper: log keys starting with 'MONGO' to see what Render actually sees
-    const mongoEnvKeys = Object.keys(process.env).filter(key => 
-      key.toUpperCase().includes('MONGO')
-    );
-    console.log('Environment keys related to Mongo found on server:', mongoEnvKeys);
+    // Debug helper: log all environment variable keys to see what is present
+    const envKeys = Object.keys(process.env);
+    console.log('All Environment Keys found on server:', envKeys);
 
     // Connect with a 2-second timeout to fall back quickly if local MongoDB is stopped
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
